@@ -16,64 +16,69 @@ Widget loginForm({
   required TextEditingController passwordC,
   required bool isHidePassword,
   required VoidCallback onTapSuffix,
-}) =>
-    Flexible(
-      flex: 1,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 24),
-        child: ListView(
-          // mainAxisSize: MainAxisSize.min,
-          // mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            verticalSpace(MediaQuery.of(context).size.height / 4),
-            Text(
-              'Login',
-              style: ClinicTextStyle.h1SemiBold(),
-            ),
-            verticalSpace(14),
-            ClinicForm(
-              controller: emailC,
-              label: 'Email',
-              hintText: 'Masukkan alamat email',
-            ),
-            verticalSpace(14),
-            ClinicForm(
-              controller: passwordC,
-              obscureText: isHidePassword ? true : false,
-              minLines: 1,
-              maxLines: 1,
-              suffixIcon: GestureDetector(
-                onTap: onTapSuffix,
-                child: Icon(
-                  isHidePassword ? CupertinoIcons.eye_solid : CupertinoIcons.eye_slash_fill,
-                  size: 24,
-                  color: ClinicColor.black,
-                ),
-              ),
-              label: 'Password',
-              hintText: 'Masukkan password',
-            ),
-            verticalSpace(24),
-            BlocBuilder<LoginBloc, LoginState>(
-              builder: (context, state) {
-                return state.maybeWhen(
-                  orElse: () => ElevatedButton(
-                    onPressed: () {
-                      if (emailC.text.isEmpty || passwordC.text.isEmpty) {
-                        ClinicAlert.error(context: context, content: 'Email dan password harus diisi');
-                      } else {
-                        context.read<LoginBloc>().add(LoginEvent.doLogin(email: emailC.text, password: passwordC.text));
-                      }
-                    },
-                    child: const Text(
-                      'Login',
-                    ),
-                  ),
-                  loading: () => ClinicLoading.buttonCircular(),
-                );
-              },
-            )
-          ],
+  bool isDesktop = true,
+}) => Flexible(
+  flex: 1,
+  child: Padding(
+    padding: EdgeInsets.symmetric(horizontal: 24, vertical: isDesktop ? 0 : 16),
+    child: ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        verticalSpace(isDesktop ? MediaQuery.of(context).size.height / 4 : 24),
+        Text('Login', style: ClinicTextStyle.h1SemiBold()),
+        verticalSpace(14),
+        ClinicForm(
+          controller: emailC,
+          label: 'Email',
+          hintText: 'Masukkan alamat email',
         ),
-      ),
-    );
+        verticalSpace(14),
+        ClinicForm(
+          controller: passwordC,
+          obscureText: isHidePassword ? true : false,
+          minLines: 1,
+          maxLines: 1,
+          suffixIcon: GestureDetector(
+            onTap: onTapSuffix,
+            child: Icon(
+              isHidePassword
+                  ? CupertinoIcons.eye_solid
+                  : CupertinoIcons.eye_slash_fill,
+              size: 24,
+              color: ClinicColor.black,
+            ),
+          ),
+          label: 'Password',
+          hintText: 'Masukkan password',
+        ),
+        verticalSpace(24),
+        BlocBuilder<LoginBloc, LoginState>(
+          builder: (context, state) {
+            return state.maybeWhen(
+              orElse: () => ElevatedButton(
+                onPressed: () {
+                  if (emailC.text.isEmpty || passwordC.text.isEmpty) {
+                    ClinicAlert.error(
+                      context: context,
+                      content: 'Email dan password harus diisi',
+                    );
+                  } else {
+                    context.read<LoginBloc>().add(
+                      LoginEvent.doLogin(
+                        email: emailC.text,
+                        password: passwordC.text,
+                      ),
+                    );
+                  }
+                },
+                child: const Text('Login'),
+              ),
+              loading: () => ClinicLoading.buttonCircular(),
+            );
+          },
+        ),
+        verticalSpace(isDesktop ? 32 : 16),
+      ],
+    ),
+  ),
+);

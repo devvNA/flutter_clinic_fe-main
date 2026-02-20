@@ -8,12 +8,12 @@ part of 'clinic_service.dart';
 
 ClinicService _$ClinicServiceFromJson(Map<String, dynamic> json) =>
     ClinicService(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       name: json['name'] as String,
       category: json['category'] as String,
-      price: json['price'] as int,
-      qty: json['qty'] as int,
-      subtotal: json['subtotal'] as int? ?? 0,
+      price: (json['price'] as num).toInt(),
+      qty: (json['qty'] as num).toInt(),
+      subtotal: (json['subtotal'] as num?)?.toInt() ?? 0,
       isChecked: json['is_checked'] as bool? ?? false,
       createdAt: json['created_at'] as String,
     );

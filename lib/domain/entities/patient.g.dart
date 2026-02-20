@@ -7,7 +7,7 @@ part of 'patient.dart';
 // **************************************************************************
 
 Patient _$PatientFromJson(Map<String, dynamic> json) => Patient(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       nik: json['nik'] as String,
       noKk: json['no_kk'] as String,
       name: json['name'] as String,
@@ -31,7 +31,7 @@ Patient _$PatientFromJson(Map<String, dynamic> json) => Patient(
       maritalStatus: json['marital_status'] as String,
       relationshipName: json['relationship_name'] as String?,
       relationshipPhone: json['relationship_phone'] as String?,
-      isDeceased: json['is_deceased'] as int,
+      isDeceased: (json['is_deceased'] as num).toInt(),
       createdAt: json['created_at'] as String,
     );
 

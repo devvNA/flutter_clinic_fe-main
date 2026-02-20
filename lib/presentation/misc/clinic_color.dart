@@ -11,4 +11,5 @@ class ClinicColor {
   static Color danger = const Color(0XFFDC4C64);
   static Color warning = const Color(0XFFFFC107);
   static Color white = const Color(0XFFFFFFFF);
+  static Color orange = const Color(0XFFFFA500);
 }

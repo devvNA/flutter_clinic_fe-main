@@ -6,7 +6,7 @@ publish_to: "none"
 version: 1.0.0+1
 
 environment:
-  sdk: ^3.10.7
+  sdk: ^3.5.0
 
 dependencies:
   flutter:
@@ -21,8 +21,8 @@ dependencies:
   google_fonts: ^8.0.2
   flutter_dotenv: ^6.0.0
   bloc: ^9.2.0
-  freezed_annotation: ^3.1.0
-  json_annotation: ^4.11.0
+  freezed_annotation: ^2.4.4
+  json_annotation: ^4.9.0
   shimmer: ^3.0.0
   flash: ^3.1.1
   image_picker: ^1.2.1
@@ -30,15 +30,16 @@ dependencies:
   syncfusion_flutter_datepicker: ^32.2.5
   dropdown_search: ^6.0.2
   lottie: ^3.1.0
+  device_preview_plus: ^2.3.2
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
 
   flutter_lints: ^6.0.0
-  build_runner: ^2.11.1
-  freezed: ^3.2.5
-  json_serializable: ^6.13.0
+  build_runner: ^2.4.12
+  freezed: ^2.5.7
+  json_serializable: ^6.8.0
 
 flutter:
   uses-material-design: true

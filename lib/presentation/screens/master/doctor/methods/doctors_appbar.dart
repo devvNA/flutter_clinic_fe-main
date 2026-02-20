@@ -1,8 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_clinic/domain/entities/user.dart';
-import 'package:flutter_clinic/presentation/screens/master/doctor/add_doctor_screen.dart';
-import 'package:go_router/go_router.dart';
 
 import '../../../../misc/clinic_color.dart';
 import '../../../../misc/clinic_textstyle.dart';
@@ -12,21 +10,29 @@ PreferredSizeWidget doctorsAppbar({
   required User? user,
 }) =>
     AppBar(
-      backgroundColor: Theme.of(context).colorScheme.primary,
+      backgroundColor: ClinicColor.primary,
       foregroundColor: ClinicColor.white,
-      title: Text(
-        'Data Dokter',
-        style: ClinicTextStyle.h3SemiBold(),
-      ),
+      elevation: 0,
       centerTitle: true,
-      actions: [
-        if (user != null && user.role == 'admin')
-          IconButton(
-            onPressed: () => context.goNamed(AddDoctorScreen.routerName),
-            icon: const Icon(
-              CupertinoIcons.add_circled_solid,
-              // size: 30,
+      title: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            CupertinoIcons.person_2_fill,
+            size: 22,
+            color: ClinicColor.white.withValues(alpha: 0.9),
+          ),
+          const SizedBox(width: 10),
+          Text(
+            'Data Dokter',
+            style: ClinicTextStyle.h3SemiBold().copyWith(
+              color: ClinicColor.white,
             ),
           ),
+        ],
+      ),
+      actions: const [
+        // Tombol add dipindahkan ke FAB
+        SizedBox(width: 48),
       ],
     );

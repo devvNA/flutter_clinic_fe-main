@@ -31,37 +31,64 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-        body: BlocListener<LoginBloc, LoginState>(
-      listener: (context, state) {
-        state.maybeWhen(
-          orElse: () {},
-          success: (user) {
-            ClinicAlert.successful(context: context, content: 'Berhasil Login..');
-            context.goNamed(MainScreen.routerName);
+      body: BlocListener<LoginBloc, LoginState>(
+        listener: (context, state) {
+          state.maybeWhen(
+            orElse: () {},
+            success: (user) {
+              ClinicAlert.successful(
+                context: context,
+                content: 'Berhasil Login..',
+              );
+              context.goNamed(MainScreen.routerName);
+            },
+            failed: (message) {
+              ClinicAlert.error(context: context, content: message);
+            },
+          );
+        },
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            if (constraints.maxWidth > 800) {
+              return Row(
+                children: [
+                  loginBanner(context, isDesktop: true),
+                  loginForm(
+                    context: context,
+                    emailC: emailC,
+                    passwordC: passwordC,
+                    isHidePassword: isHidePassword,
+                    onTapSuffix: () {
+                      setState(() {
+                        isHidePassword = !isHidePassword;
+                      });
+                    },
+                    isDesktop: true,
+                  ),
+                ],
+              );
+            } else {
+              return Column(
+                children: [
+                  loginBanner(context, isDesktop: false),
+                  loginForm(
+                    context: context,
+                    emailC: emailC,
+                    passwordC: passwordC,
+                    isHidePassword: isHidePassword,
+                    onTapSuffix: () {
+                      setState(() {
+                        isHidePassword = !isHidePassword;
+                      });
+                    },
+                    isDesktop: false,
+                  ),
+                ],
+              );
+            }
           },
-          failed: (message) {
-            ClinicAlert.error(context: context, content: message);
-          },
-        );
-      },
-      child: Center(
-        child: Row(
-          children: [
-            loginBanner(context),
-            loginForm(
-              context: context,
-              emailC: emailC,
-              passwordC: passwordC,
-              isHidePassword: isHidePassword,
-              onTapSuffix: () {
-                setState(() {
-                  isHidePassword = !isHidePassword;
-                });
-              },
-            ),
-          ],
         ),
       ),
-    ));
+    );
   }
 }

@@ -8,7 +8,7 @@ part of 'doctor_schedule.dart';
 
 DoctorSchedule _$DoctorScheduleFromJson(Map<String, dynamic> json) =>
     DoctorSchedule(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       doctor: Doctor.fromJson(json['doctor'] as Map<String, dynamic>),
       day: json['day'] as String,
       start: json['start'] as String,

@@ -25,7 +25,7 @@ List<Widget> profilePhotoPicker({
               width: 100,
               height: 100,
               decoration: BoxDecoration(
-                color: ClinicColor.border.withOpacity(0.3),
+                color: ClinicColor.border.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(color: ClinicColor.border),
               ),

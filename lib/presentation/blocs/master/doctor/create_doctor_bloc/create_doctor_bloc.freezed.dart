@@ -88,7 +88,9 @@ mixin _$CreateDoctorEvent {
   }) =>
       throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of CreateDoctorEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $CreateDoctorEventCopyWith<CreateDoctorEvent> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -121,6 +123,8 @@ class _$CreateDoctorEventCopyWithImpl<$Res, $Val extends CreateDoctorEvent>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of CreateDoctorEvent
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -203,6 +207,8 @@ class __$$DoCreateImplCopyWithImpl<$Res>
       _$DoCreateImpl _value, $Res Function(_$DoCreateImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of CreateDoctorEvent
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -316,7 +322,9 @@ class _$DoCreateImpl implements _DoCreate {
   int get hashCode => Object.hash(runtimeType, name, nik, sip, idIhs,
       specialization, address, email, phone, photo);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of CreateDoctorEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$DoCreateImplCopyWith<_$DoCreateImpl> get copyWith =>
@@ -442,8 +450,11 @@ abstract class _DoCreate implements CreateDoctorEvent {
   String get phone;
   @override
   String? get photo;
+
+  /// Create a copy of CreateDoctorEvent
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$DoCreateImplCopyWith<_$DoCreateImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -518,6 +529,9 @@ class _$CreateDoctorStateCopyWithImpl<$Res, $Val extends CreateDoctorState>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
+
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -534,6 +548,9 @@ class __$$InitialImplCopyWithImpl<$Res>
   __$$InitialImplCopyWithImpl(
       _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -648,6 +665,9 @@ class __$$LoadingImplCopyWithImpl<$Res>
   __$$LoadingImplCopyWithImpl(
       _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -765,6 +785,8 @@ class __$$SuccessImplCopyWithImpl<$Res>
       _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -803,7 +825,9 @@ class _$SuccessImpl implements _Success {
   @override
   int get hashCode => Object.hash(runtimeType, doctor);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -888,7 +912,10 @@ abstract class _Success implements CreateDoctorState {
   const factory _Success({required final Doctor doctor}) = _$SuccessImpl;
 
   Doctor get doctor;
-  @JsonKey(ignore: true)
+
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -910,6 +937,8 @@ class __$$FailedImplCopyWithImpl<$Res>
       _$FailedImpl _value, $Res Function(_$FailedImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -948,7 +977,9 @@ class _$FailedImpl implements _Failed {
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$FailedImplCopyWith<_$FailedImpl> get copyWith =>
@@ -1033,7 +1064,10 @@ abstract class _Failed implements CreateDoctorState {
   const factory _Failed({required final String message}) = _$FailedImpl;
 
   String get message;
-  @JsonKey(ignore: true)
+
+  /// Create a copy of CreateDoctorState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$FailedImplCopyWith<_$FailedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

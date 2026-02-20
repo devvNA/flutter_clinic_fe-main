@@ -7,7 +7,7 @@ part of 'doctor.dart';
 // **************************************************************************
 
 Doctor _$DoctorFromJson(Map<String, dynamic> json) => Doctor(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       idIhs: json['id_ihs'] as String?,
       nik: json['nik'] as String?,
       sip: json['sip'] as String,

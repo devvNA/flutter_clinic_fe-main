@@ -8,7 +8,7 @@ part of 'medical_record.dart';
 
 MedicalRecord _$MedicalRecordFromJson(Map<String, dynamic> json) =>
     MedicalRecord(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       patientReservation: PatientReservation.fromJson(
           json['patient_reservation'] as Map<String, dynamic>),
       diagnosis: json['diagnosis'] as String,

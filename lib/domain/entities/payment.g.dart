@@ -7,11 +7,11 @@ part of 'payment.dart';
 // **************************************************************************
 
 Payment _$PaymentFromJson(Map<String, dynamic> json) => Payment(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       patientReservation: PatientReservation.fromJson(
           json['patient_reservation'] as Map<String, dynamic>),
       paymentMethod: json['payment_method'] as String,
-      totalPrice: json['total_price'] as int,
+      totalPrice: (json['total_price'] as num).toInt(),
       createdAt: json['created_at'] as String,
       updatedAt: json['updated_at'] as String,
     );
@@ -27,15 +27,15 @@ Map<String, dynamic> _$PaymentToJson(Payment instance) => <String, dynamic>{
 
 PatientReservation _$PatientReservationFromJson(Map<String, dynamic> json) =>
     PatientReservation(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       patient: Patient.fromJson(json['patient'] as Map<String, dynamic>),
       doctor: Doctor.fromJson(json['doctor'] as Map<String, dynamic>),
       scheduleTime: json['schedule_time'] as String,
       complaint: json['complaint'] as String,
-      queueNumber: json['queue_number'] as int,
+      queueNumber: (json['queue_number'] as num).toInt(),
       status: json['status'] as String,
       paymentMethod: json['payment_method'] as String,
-      totalPrice: json['total_price'] as int,
+      totalPrice: (json['total_price'] as num).toInt(),
       createdAt: json['created_at'] as String,
     );
 
@@ -54,7 +54,7 @@ Map<String, dynamic> _$PatientReservationToJson(PatientReservation instance) =>
     };
 
 Doctor _$DoctorFromJson(Map<String, dynamic> json) => Doctor(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       idIhs: json['id_ihs'] as String,
       nik: json['nik'] as String,
       sip: json['sip'] as String,
@@ -82,7 +82,7 @@ Map<String, dynamic> _$DoctorToJson(Doctor instance) => <String, dynamic>{
     };
 
 Patient _$PatientFromJson(Map<String, dynamic> json) => Patient(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       nik: json['nik'] as String,
       noKk: json['no_kk'] as String,
       name: json['name'] as String,
@@ -106,7 +106,7 @@ Patient _$PatientFromJson(Map<String, dynamic> json) => Patient(
       maritalStatus: json['marital_status'] as String,
       relationshipName: json['relationship_name'],
       relationshipPhone: json['relationship_phone'],
-      isDeceased: json['is_deceased'] as int,
+      isDeceased: (json['is_deceased'] as num).toInt(),
       createdAt: json['created_at'] as String,
     );
 

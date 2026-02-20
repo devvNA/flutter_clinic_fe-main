@@ -1,16 +1,12 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_clinic/domain/entities/doctor.dart';
 import 'package:flutter_clinic/presentation/blocs/master/doctor/get_doctors_bloc/get_doctors_bloc.dart';
 import 'package:flutter_clinic/presentation/blocs/master/doctor/update_doctor/update_doctor_bloc.dart';
-import 'package:flutter_clinic/presentation/screens/master/doctor/methods/edit_doctor_appbar.dart';
-import 'package:flutter_clinic/presentation/screens/master/doctor/methods/update_doctor_button.dart';
-import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
-
-import 'package:flutter_clinic/domain/entities/doctor.dart';
 import 'package:flutter_clinic/presentation/extension/clinic_alert.dart';
 import 'package:flutter_clinic/presentation/screens/master/doctor/methods/address_form.dart';
+import 'package:flutter_clinic/presentation/screens/master/doctor/methods/edit_doctor_appbar.dart';
 import 'package:flutter_clinic/presentation/screens/master/doctor/methods/email_form.dart';
 import 'package:flutter_clinic/presentation/screens/master/doctor/methods/id_ihs_form.dart';
 import 'package:flutter_clinic/presentation/screens/master/doctor/methods/name_form.dart';
@@ -19,6 +15,9 @@ import 'package:flutter_clinic/presentation/screens/master/doctor/methods/phone_
 import 'package:flutter_clinic/presentation/screens/master/doctor/methods/profile_photo_picker.dart';
 import 'package:flutter_clinic/presentation/screens/master/doctor/methods/sip_form.dart';
 import 'package:flutter_clinic/presentation/screens/master/doctor/methods/specialization_form.dart';
+import 'package:flutter_clinic/presentation/screens/master/doctor/methods/update_doctor_button.dart';
+import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 
 import '../../../blocs/theme/toggle_theme_bloc/toggle_theme_bloc.dart';
 import '../../../misc/spacing.dart';
@@ -78,7 +77,10 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
 
   @override
   Widget build(BuildContext context) {
-    ThemeData? theme = context.watch<ToggleThemeBloc>().state.whenOrNull(themeResult: (themeResult) => themeResult);
+    ThemeData? theme = context
+        .watch<ToggleThemeBloc>()
+        .state
+        .whenOrNull(themeResult: (themeResult) => themeResult);
 
     return BlocListener<UpdateDoctorBloc, UpdateDoctorState>(
       listener: (context, state) {
@@ -86,9 +88,13 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
           orElse: () {},
           success: (doctor) {
             ClinicAlert.successful(
-                context: context, content: 'Berhasil mengupdate dokter : ${doctor.name}, ${doctor.specialization}');
+                context: context,
+                content:
+                    'Berhasil mengupdate dokter : ${doctor.name}, ${doctor.specialization}');
             context.pop();
-            context.read<GetDoctorsBloc>().add(const GetDoctorsEvent.getFirst(name: ''));
+            context
+                .read<GetDoctorsBloc>()
+                .add(const GetDoctorsEvent.getFirst(name: ''));
           },
           failed: (message) {
             ClinicAlert.error(context: context, content: message);
@@ -100,15 +106,22 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
         bottomNavigationBar: updateDoctorButton(
           onPressed: () {
             if (sipC.text.isEmpty) {
-              ClinicAlert.notice(context: context, content: 'SIP dokter tidak boleh kosong');
+              ClinicAlert.notice(
+                  context: context, content: 'SIP dokter tidak boleh kosong');
             } else if (nameC.text.isEmpty) {
-              ClinicAlert.notice(context: context, content: 'Nama dokter tidak boleh kosong');
+              ClinicAlert.notice(
+                  context: context, content: 'Nama dokter tidak boleh kosong');
             } else if (specializationC.text.isEmpty) {
-              ClinicAlert.notice(context: context, content: 'Spesialisasi dokter tidak boleh kosong');
+              ClinicAlert.notice(
+                  context: context,
+                  content: 'Spesialisasi dokter tidak boleh kosong');
             } else if (phoneC.text.isEmpty) {
-              ClinicAlert.notice(context: context, content: 'No Telepon dokter tidak boleh kosong');
+              ClinicAlert.notice(
+                  context: context,
+                  content: 'No Telepon dokter tidak boleh kosong');
             } else if (emailC.text.isEmpty) {
-              ClinicAlert.notice(context: context, content: 'Email dokter tidak boleh kosong');
+              ClinicAlert.notice(
+                  context: context, content: 'Email dokter tidak boleh kosong');
             } else {
               context.read<UpdateDoctorBloc>().add(
                     UpdateDoctorEvent.doUpdate(
@@ -137,7 +150,8 @@ class _EditDoctorScreenState extends State<EditDoctorScreen> {
                 theme: theme,
                 onTap: () async {
                   final ImagePicker imagePicker = ImagePicker();
-                  var pickedImage = await imagePicker.pickImage(source: ImageSource.gallery);
+                  var pickedImage =
+                      await imagePicker.pickImage(source: ImageSource.gallery);
                   if (pickedImage == null) return;
 
                   setState(() {

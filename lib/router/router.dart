@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_clinic/data/datasources/master/clinic_service/clinic_service_external_datasource.dart';
 import 'package:flutter_clinic/data/datasources/master/doctor/doctor_external_datasource.dart';
 import 'package:flutter_clinic/data/datasources/master/patient/patient_external_datasource.dart';
@@ -44,7 +45,6 @@ import 'package:flutter_clinic/presentation/screens/splash/splash_screen.dart';
 import 'package:flutter_clinic/presentation/screens/transaction/checkout_transaction_screen.dart';
 import 'package:flutter_clinic/presentation/screens/transaction/transactions_screen.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../data/datasources/auth/auth_external_datasource.dart';
 import '../presentation/blocs/master/clinic_service/create_clinic_service_bloc/create_clinic_service_bloc.dart';
@@ -61,16 +61,13 @@ CustomTransitionPage buildPageWithDefaultTransition({
   required BuildContext context,
   required GoRouterState state,
   required Widget child,
-}) =>
-    CustomTransitionPage(
-      key: state.pageKey,
-      child: child,
-      transitionDuration: const Duration(milliseconds: 300),
-      transitionsBuilder: (context, animation, secondaryAnimation, child) => FadeTransition(
-        opacity: animation,
-        child: child,
-      ),
-    );
+}) => CustomTransitionPage(
+  key: state.pageKey,
+  child: child,
+  transitionDuration: const Duration(milliseconds: 300),
+  transitionsBuilder: (context, animation, secondaryAnimation, child) =>
+      FadeTransition(opacity: animation, child: child),
+);
 
 GlobalKey<NavigatorState> routerKey = GlobalKey<NavigatorState>();
 
@@ -136,7 +133,8 @@ final router = GoRouter(
                 context: context,
                 state: state,
                 child: BlocProvider(
-                  create: (context) => CreateDoctorBloc(DoctorExternalDatasource()),
+                  create: (context) =>
+                      CreateDoctorBloc(DoctorExternalDatasource()),
                   child: const AddDoctorScreen(),
                 ),
               ),
@@ -145,12 +143,14 @@ final router = GoRouter(
             GoRoute(
               path: EditDoctorScreen.routerName,
               name: EditDoctorScreen.routerName,
-              builder: (context, state) => EditDoctorScreen(doctor: state.extra as Doctor),
+              builder: (context, state) =>
+                  EditDoctorScreen(doctor: state.extra as Doctor),
               pageBuilder: (context, state) => buildPageWithDefaultTransition(
                 context: context,
                 state: state,
                 child: BlocProvider(
-                  create: (context) => UpdateDoctorBloc(DoctorExternalDatasource()),
+                  create: (context) =>
+                      UpdateDoctorBloc(DoctorExternalDatasource()),
                   child: EditDoctorScreen(doctor: state.extra as Doctor),
                 ),
               ),
@@ -179,24 +179,30 @@ final router = GoRouter(
                 child: MultiBlocProvider(
                   providers: [
                     BlocProvider(
-                      create: (context) => CreatePatientBloc(PatientExternalDatasource()),
+                      create: (context) =>
+                          CreatePatientBloc(PatientExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetProvincesBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetProvincesBloc(SatuSehatExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetCitiesBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetCitiesBloc(SatuSehatExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetDistrictsBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetDistrictsBloc(SatuSehatExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetSubDistrictsBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetSubDistrictsBloc(SatuSehatExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetTokenBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetTokenBloc(SatuSehatExternalDatasource()),
                       child: const MainScreen(),
-                    )
+                    ),
                   ],
                   child: const AddPatientScreen(),
                 ),
@@ -206,26 +212,32 @@ final router = GoRouter(
             GoRoute(
               path: EditPatientScreen.routerName,
               name: EditPatientScreen.routerName,
-              builder: (context, state) => EditPatientScreen(patient: state.extra as Patient),
+              builder: (context, state) =>
+                  EditPatientScreen(patient: state.extra as Patient),
               pageBuilder: (context, state) => buildPageWithDefaultTransition(
                 context: context,
                 state: state,
                 child: MultiBlocProvider(
                   providers: [
                     BlocProvider(
-                      create: (context) => UpdatePatientBloc(PatientExternalDatasource()),
+                      create: (context) =>
+                          UpdatePatientBloc(PatientExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetProvincesBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetProvincesBloc(SatuSehatExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetCitiesBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetCitiesBloc(SatuSehatExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetDistrictsBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetDistrictsBloc(SatuSehatExternalDatasource()),
                     ),
                     BlocProvider(
-                      create: (context) => SsGetSubDistrictsBloc(SatuSehatExternalDatasource()),
+                      create: (context) =>
+                          SsGetSubDistrictsBloc(SatuSehatExternalDatasource()),
                     ),
                   ],
                   child: EditPatientScreen(patient: state.extra as Patient),
@@ -243,7 +255,8 @@ final router = GoRouter(
             context: context,
             state: state,
             child: BlocProvider(
-              create: (context) => CreatePatientBloc(PatientExternalDatasource()),
+              create: (context) =>
+                  CreatePatientBloc(PatientExternalDatasource()),
               child: const ClinicServicesScreen(),
             ),
           ),
@@ -257,7 +270,9 @@ final router = GoRouter(
                 context: context,
                 state: state,
                 child: BlocProvider(
-                  create: (context) => CreateClinicServiceBloc(ClinicServiceExternalDatasource()),
+                  create: (context) => CreateClinicServiceBloc(
+                    ClinicServiceExternalDatasource(),
+                  ),
                   child: const AddClinicServiceScreen(),
                 ),
               ),
@@ -266,16 +281,22 @@ final router = GoRouter(
             GoRoute(
               path: EditClinicServiceScreen.routerName,
               name: EditClinicServiceScreen.routerName,
-              builder: (context, state) => EditClinicServiceScreen(clinicService: state.extra as ClinicService),
+              builder: (context, state) => EditClinicServiceScreen(
+                clinicService: state.extra as ClinicService,
+              ),
               pageBuilder: (context, state) => buildPageWithDefaultTransition(
                 context: context,
                 state: state,
                 child: BlocProvider(
-                  create: (context) => UpdateClinicServiceBloc(ClinicServiceExternalDatasource()),
-                  child: EditClinicServiceScreen(clinicService: state.extra as ClinicService),
+                  create: (context) => UpdateClinicServiceBloc(
+                    ClinicServiceExternalDatasource(),
+                  ),
+                  child: EditClinicServiceScreen(
+                    clinicService: state.extra as ClinicService,
+                  ),
                 ),
               ),
-            )
+            ),
           ],
         ),
         // Master Jadwal Dokter
@@ -287,7 +308,8 @@ final router = GoRouter(
             context: context,
             state: state,
             child: BlocProvider(
-              create: (context) => CreatePatientBloc(PatientExternalDatasource()),
+              create: (context) =>
+                  CreatePatientBloc(PatientExternalDatasource()),
               child: const DoctorSchedulesScreen(),
             ),
           ),
@@ -307,13 +329,18 @@ final router = GoRouter(
             GoRoute(
               path: AddPatientReservationScreen.routerName,
               name: AddPatientReservationScreen.routerName,
-              builder: (context, state) => AddPatientReservationScreen(patient: state.extra as Patient),
+              builder: (context, state) =>
+                  AddPatientReservationScreen(patient: state.extra as Patient),
               pageBuilder: (context, state) => buildPageWithDefaultTransition(
                 context: context,
                 state: state,
                 child: BlocProvider(
-                  create: (context) => CreatePatientReservationBloc(PatientReservationExternalDatasource()),
-                  child: AddPatientReservationScreen(patient: state.extra as Patient),
+                  create: (context) => CreatePatientReservationBloc(
+                    PatientReservationExternalDatasource(),
+                  ),
+                  child: AddPatientReservationScreen(
+                    patient: state.extra as Patient,
+                  ),
                 ),
               ),
             ),
@@ -328,7 +355,9 @@ final router = GoRouter(
                 context: context,
                 state: state,
                 child: BlocProvider(
-                  create: (context) => CreateMedicalRecordBloc(MedicalRecordExternalDatasource()),
+                  create: (context) => CreateMedicalRecordBloc(
+                    MedicalRecordExternalDatasource(),
+                  ),
                   child: AddMedicalRecordScreen(
                     patientReservation: state.extra as PatientReservation,
                   ),
@@ -346,7 +375,9 @@ final router = GoRouter(
                 context: context,
                 state: state,
                 child: BlocProvider(
-                  create: (context) => GetMrByReservationIdBloc(MedicalRecordExternalDatasource()),
+                  create: (context) => GetMrByReservationIdBloc(
+                    MedicalRecordExternalDatasource(),
+                  ),
                   child: DetailMedicalRecordScreen(
                     reservationId: state.uri.queryParameters['reservationId']!,
                   ),
@@ -372,58 +403,64 @@ final router = GoRouter(
           name: MedicalRecordsScreen.routerName,
           builder: (context, state) => const MedicalRecordsScreen(),
           pageBuilder: (context, state) => buildPageWithDefaultTransition(
-              context: context,
-              state: state,
-              child: BlocProvider(
-                create: (context) => GetMedicalRecordsBloc(MedicalRecordExternalDatasource()),
-                child: const MedicalRecordsScreen(),
-              )),
+            context: context,
+            state: state,
+            child: BlocProvider(
+              create: (context) =>
+                  GetMedicalRecordsBloc(MedicalRecordExternalDatasource()),
+              child: const MedicalRecordsScreen(),
+            ),
+          ),
         ),
         // Transaksi
         GoRoute(
-            path: TransactionsScreen.routerName,
-            name: TransactionsScreen.routerName,
-            builder: (context, state) => const TransactionsScreen(),
-            pageBuilder: (context, state) => buildPageWithDefaultTransition(
-                  context: context,
-                  state: state,
-                  child: BlocProvider(
-                    create: (context) => GetPaymentsBloc(PaymentExternalDatasource()),
-                    child: const TransactionsScreen(),
-                  ),
-                ),
-            routes: [
-              // Checkout Transaksi
-              GoRoute(
-                path: CheckoutTransactionScreen.routerName,
-                name: CheckoutTransactionScreen.routerName,
-                builder: (context, state) => CheckoutTransactionScreen(
-                  medicalRecord: state.extra as MedicalRecord,
-                  paymentMethod: state.uri.queryParameters['paymentMethod']!,
-                ),
-                pageBuilder: (context, state) => buildPageWithDefaultTransition(
-                  context: context,
-                  state: state,
-                  child: MultiBlocProvider(
-                    providers: [
-                      BlocProvider(
-                        create: (context) => CreatePaymentBloc(PaymentExternalDatasource()),
-                      ),
-                      BlocProvider(
-                        create: (context) => QrisQrGenerateBloc(PaymentExternalDatasource()),
-                      ),
-                      BlocProvider(
-                        create: (context) => CheckPaymentStatusBloc(PaymentExternalDatasource()),
-                      ),
-                    ],
-                    child: CheckoutTransactionScreen(
-                      medicalRecord: state.extra as MedicalRecord,
-                      paymentMethod: state.uri.queryParameters['paymentMethod']!,
+          path: TransactionsScreen.routerName,
+          name: TransactionsScreen.routerName,
+          builder: (context, state) => const TransactionsScreen(),
+          pageBuilder: (context, state) => buildPageWithDefaultTransition(
+            context: context,
+            state: state,
+            child: BlocProvider(
+              create: (context) => GetPaymentsBloc(PaymentExternalDatasource()),
+              child: const TransactionsScreen(),
+            ),
+          ),
+          routes: [
+            // Checkout Transaksi
+            GoRoute(
+              path: CheckoutTransactionScreen.routerName,
+              name: CheckoutTransactionScreen.routerName,
+              builder: (context, state) => CheckoutTransactionScreen(
+                medicalRecord: state.extra as MedicalRecord,
+                paymentMethod: state.uri.queryParameters['paymentMethod']!,
+              ),
+              pageBuilder: (context, state) => buildPageWithDefaultTransition(
+                context: context,
+                state: state,
+                child: MultiBlocProvider(
+                  providers: [
+                    BlocProvider(
+                      create: (context) =>
+                          CreatePaymentBloc(PaymentExternalDatasource()),
                     ),
+                    BlocProvider(
+                      create: (context) =>
+                          QrisQrGenerateBloc(PaymentExternalDatasource()),
+                    ),
+                    BlocProvider(
+                      create: (context) =>
+                          CheckPaymentStatusBloc(PaymentExternalDatasource()),
+                    ),
+                  ],
+                  child: CheckoutTransactionScreen(
+                    medicalRecord: state.extra as MedicalRecord,
+                    paymentMethod: state.uri.queryParameters['paymentMethod']!,
                   ),
                 ),
               ),
-            ]),
+            ),
+          ],
+        ),
       ],
     ),
   ],

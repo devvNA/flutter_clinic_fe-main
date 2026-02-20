@@ -9,10 +9,10 @@ part of 'medical_record_service.dart';
 MedicalRecordService _$MedicalRecordServiceFromJson(
         Map<String, dynamic> json) =>
     MedicalRecordService(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       clinicService: ClinicService.fromJson(
           json['clinic_service'] as Map<String, dynamic>),
-      qty: json['qty'] as int,
+      qty: (json['qty'] as num).toInt(),
     );
 
 Map<String, dynamic> _$MedicalRecordServiceToJson(

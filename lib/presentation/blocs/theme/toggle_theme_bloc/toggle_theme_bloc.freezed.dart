@@ -50,7 +50,9 @@ mixin _$ToggleThemeEvent {
   }) =>
       throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ToggleThemeEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $ToggleThemeEventCopyWith<ToggleThemeEvent> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -74,6 +76,8 @@ class _$ToggleThemeEventCopyWithImpl<$Res, $Val extends ToggleThemeEvent>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of ToggleThemeEvent
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -107,6 +111,8 @@ class __$$ToggleImplCopyWithImpl<$Res>
       _$ToggleImpl _value, $Res Function(_$ToggleImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of ToggleThemeEvent
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -146,7 +152,9 @@ class _$ToggleImpl implements _Toggle {
   @override
   int get hashCode => Object.hash(runtimeType, themeRequest);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ToggleThemeEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$ToggleImplCopyWith<_$ToggleImpl> get copyWith =>
@@ -214,8 +222,11 @@ abstract class _Toggle implements ToggleThemeEvent {
 
   @override
   ThemeData get themeRequest;
+
+  /// Create a copy of ToggleThemeEvent
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ToggleImplCopyWith<_$ToggleImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -278,6 +289,9 @@ class _$ToggleThemeStateCopyWithImpl<$Res, $Val extends ToggleThemeState>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
+
+  /// Create a copy of ToggleThemeState
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -297,6 +311,8 @@ class __$$InitialImplCopyWithImpl<$Res>
       _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of ToggleThemeState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -336,7 +352,9 @@ class _$InitialImpl implements _Initial {
   @override
   int get hashCode => Object.hash(runtimeType, initialTheme);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ToggleThemeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
@@ -409,7 +427,10 @@ abstract class _Initial implements ToggleThemeState {
   const factory _Initial(final ThemeData initialTheme) = _$InitialImpl;
 
   ThemeData get initialTheme;
-  @JsonKey(ignore: true)
+
+  /// Create a copy of ToggleThemeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$InitialImplCopyWith<_$InitialImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -431,6 +452,8 @@ class __$$ThemeResultImplCopyWithImpl<$Res>
       _$ThemeResultImpl _value, $Res Function(_$ThemeResultImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of ToggleThemeState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -470,7 +493,9 @@ class _$ThemeResultImpl implements _ThemeResult {
   @override
   int get hashCode => Object.hash(runtimeType, themeResult);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of ToggleThemeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$ThemeResultImplCopyWith<_$ThemeResultImpl> get copyWith =>
@@ -543,7 +568,10 @@ abstract class _ThemeResult implements ToggleThemeState {
   const factory _ThemeResult(final ThemeData themeResult) = _$ThemeResultImpl;
 
   ThemeData get themeResult;
-  @JsonKey(ignore: true)
+
+  /// Create a copy of ToggleThemeState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$ThemeResultImplCopyWith<_$ThemeResultImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

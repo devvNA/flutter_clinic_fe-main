@@ -8,15 +8,15 @@ part of 'patient_reservation.dart';
 
 PatientReservation _$PatientReservationFromJson(Map<String, dynamic> json) =>
     PatientReservation(
-      id: json['id'] as int,
+      id: (json['id'] as num).toInt(),
       patient: Patient.fromJson(json['patient'] as Map<String, dynamic>),
       doctor: Doctor.fromJson(json['doctor'] as Map<String, dynamic>),
       scheduleTime: json['schedule_time'] as String,
       complaint: json['complaint'] as String,
-      queueNumber: json['queue_number'] as int,
+      queueNumber: (json['queue_number'] as num).toInt(),
       status: json['status'] as String,
       paymentMethod: json['payment_method'] as String?,
-      totalPrice: json['total_price'] as int?,
+      totalPrice: (json['total_price'] as num?)?.toInt(),
       createdAt: json['created_at'] as String,
     );
 

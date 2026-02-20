@@ -17,58 +17,62 @@ class ClinicInformationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          padding: const EdgeInsets.all(14),
-          width: 70,
-          height: 105,
-          decoration: BoxDecoration(
-              color: ClinicColor.primary,
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(12),
-                bottomLeft: Radius.circular(12),
-              )),
-          child: FadeInImage(
-            placeholder: const AssetImage('assets/images/img_placeholder.png'),
-            image: AssetImage(iconPath),
-            fit: BoxFit.fitWidth,
-          ),
-        ),
-        Container(
-          padding: const EdgeInsets.all(10),
-          width: MediaQuery.of(context).size.width / 6,
-          height: 105,
-          decoration: BoxDecoration(
-            color: ClinicColor.primary.withOpacity(.1),
-            borderRadius: const BorderRadius.only(
-              topRight: Radius.circular(12),
-              bottomRight: Radius.circular(12),
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.all(14),
+            width: 70,
+            decoration: BoxDecoration(
+                color: ClinicColor.primary,
+                borderRadius: const BorderRadius.only(
+                  topLeft: Radius.circular(12),
+                  bottomLeft: Radius.circular(12),
+                )),
+            child: FadeInImage(
+              placeholder:
+                  const AssetImage('assets/images/img_placeholder.png'),
+              image: AssetImage(iconPath),
+              fit: BoxFit.contain,
             ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              Text(
-                title,
-                style: ClinicTextStyle.h5Medium(),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: ClinicColor.primary.withValues(alpha: 0.1),
+                borderRadius: const BorderRadius.only(
+                  topRight: Radius.circular(12),
+                  bottomRight: Radius.circular(12),
+                ),
               ),
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.end,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
+                  Text(
+                    title,
+                    style: ClinicTextStyle.h5Medium(),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 8),
                   Text(
                     qty,
                     style: ClinicTextStyle.h4Bold().copyWith(
-                      fontSize: 30,
+                      fontSize: 28,
                     ),
                   ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

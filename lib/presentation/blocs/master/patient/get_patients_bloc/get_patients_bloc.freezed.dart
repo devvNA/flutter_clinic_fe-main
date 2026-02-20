@@ -56,7 +56,9 @@ mixin _$GetPatientsEvent {
   }) =>
       throw _privateConstructorUsedError;
 
-  @JsonKey(ignore: true)
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   $GetPatientsEventCopyWith<GetPatientsEvent> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -80,6 +82,8 @@ class _$GetPatientsEventCopyWithImpl<$Res, $Val extends GetPatientsEvent>
   // ignore: unused_field
   final $Res Function($Val) _then;
 
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -113,6 +117,8 @@ class __$$GetFirstImplCopyWithImpl<$Res>
       _$GetFirstImpl _value, $Res Function(_$GetFirstImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -151,7 +157,9 @@ class _$GetFirstImpl implements _GetFirst {
   @override
   int get hashCode => Object.hash(runtimeType, patient);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$GetFirstImplCopyWith<_$GetFirstImpl> get copyWith =>
@@ -225,8 +233,11 @@ abstract class _GetFirst implements GetPatientsEvent {
 
   @override
   String get patient;
+
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$GetFirstImplCopyWith<_$GetFirstImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -250,6 +261,8 @@ class __$$GetNextImplCopyWithImpl<$Res>
       _$GetNextImpl _value, $Res Function(_$GetNextImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -288,7 +301,9 @@ class _$GetNextImpl implements _GetNext {
   @override
   int get hashCode => Object.hash(runtimeType, patient);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$GetNextImplCopyWith<_$GetNextImpl> get copyWith =>
@@ -362,8 +377,11 @@ abstract class _GetNext implements GetPatientsEvent {
 
   @override
   String get patient;
+
+  /// Create a copy of GetPatientsEvent
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$GetNextImplCopyWith<_$GetNextImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -438,6 +456,9 @@ class _$GetPatientsStateCopyWithImpl<$Res, $Val extends GetPatientsState>
   final $Val _value;
   // ignore: unused_field
   final $Res Function($Val) _then;
+
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -454,6 +475,9 @@ class __$$InitialImplCopyWithImpl<$Res>
   __$$InitialImplCopyWithImpl(
       _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -568,6 +592,9 @@ class __$$LoadingImplCopyWithImpl<$Res>
   __$$LoadingImplCopyWithImpl(
       _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
       : super(_value, _then);
+
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
 }
 
 /// @nodoc
@@ -685,6 +712,8 @@ class __$$SuccessImplCopyWithImpl<$Res>
       _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -740,7 +769,9 @@ class _$SuccessImpl implements _Success {
   int get hashCode => Object.hash(
       runtimeType, const DeepCollectionEquality().hash(_patients), isNext);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
@@ -828,7 +859,10 @@ abstract class _Success implements GetPatientsState {
 
   List<Patient> get patients;
   bool get isNext;
-  @JsonKey(ignore: true)
+
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
@@ -850,6 +884,8 @@ class __$$FailedImplCopyWithImpl<$Res>
       _$FailedImpl _value, $Res Function(_$FailedImpl) _then)
       : super(_value, _then);
 
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -888,7 +924,9 @@ class _$FailedImpl implements _Failed {
   @override
   int get hashCode => Object.hash(runtimeType, message);
 
-  @JsonKey(ignore: true)
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   @pragma('vm:prefer-inline')
   _$$FailedImplCopyWith<_$FailedImpl> get copyWith =>
@@ -973,7 +1011,10 @@ abstract class _Failed implements GetPatientsState {
   const factory _Failed({required final String message}) = _$FailedImpl;
 
   String get message;
-  @JsonKey(ignore: true)
+
+  /// Create a copy of GetPatientsState
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   _$$FailedImplCopyWith<_$FailedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }

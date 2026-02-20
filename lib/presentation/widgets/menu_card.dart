@@ -1,6 +1,5 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'package:flutter/material.dart';
-import 'package:flutter_clinic/presentation/misc/spacing.dart';
 
 import '../misc/clinic_color.dart';
 import '../misc/clinic_textstyle.dart';
@@ -20,7 +19,7 @@ class MenuCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      splashColor: ClinicColor.primary.withOpacity(0.3),
+      splashColor: ClinicColor.primary.withValues(alpha: 0.3),
       borderRadius: BorderRadius.circular(10),
       child: Container(
         padding: const EdgeInsets.all(10),
@@ -32,20 +31,28 @@ class MenuCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            FadeInImage(
-              placeholder: const AssetImage('assets/images/img_placeholder.png'),
-              image: AssetImage(iconPath),
-              fit: BoxFit.cover,
-              height: 50,
-              fadeInDuration: const Duration(milliseconds: 300),
-              fadeOutDuration: const Duration(milliseconds: 300),
+            Flexible(
+              flex: 2,
+              child: FadeInImage(
+                placeholder:
+                    const AssetImage('assets/images/img_placeholder.png'),
+                image: AssetImage(iconPath),
+                fit: BoxFit.contain,
+                fadeInDuration: const Duration(milliseconds: 300),
+                fadeOutDuration: const Duration(milliseconds: 300),
+              ),
             ),
-            verticalSpace(10),
-            Text(
-              label,
-              style: ClinicTextStyle.h5Bold(),
-              textAlign: TextAlign.center,
-            )
+            const SizedBox(height: 8),
+            Flexible(
+              flex: 1,
+              child: Text(
+                label,
+                style: ClinicTextStyle.h6Bold(),
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
           ],
         ),
       ),
